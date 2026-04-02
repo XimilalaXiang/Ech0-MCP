@@ -1,0 +1,18 @@
+services:
+  ech0-mcp:
+    image: ech0-mcp:latest
+    container_name: ech0-mcp
+    restart: unless-stopped
+    ports:
+      - "8793:8080"
+    environment:
+      - ECH0_URL=http://ech0:6277
+      - ECH0_API_KEY=${ECH0_API_KEY}
+      - MCP_TRANSPORT=sse
+      - MCP_PORT=8080
+    networks:
+      - ech0_default
+
+networks:
+  ech0_default:
+    external: true
